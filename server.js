@@ -4,21 +4,21 @@ require("dotenv").config();
    UNICONNECT SERVER  —  Production Ready  —  v2.0
    ════════════════════════════════════════════════════════════ */
 
-const express    = require("express");
-const mongoose   = require("mongoose");
-const cors       = require("cors");
-const multer     = require("multer");
-const http       = require("http");
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const multer = require("multer");
+const http = require("http");
 const { Server } = require("socket.io");
-const fs         = require("fs");
-const bcrypt     = require("bcryptjs");
-const jwt        = require("jsonwebtoken");
+const fs = require("fs");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
-const rateLimit  = require("express-rate-limit");
+const rateLimit = require("express-rate-limit");
 
 /* ─── APP SETUP ─────────────────────────────────────────────── */
 
-const app    = express();
+const app = express();
 const server = http.createServer(app);
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "")
     .split(",")
@@ -30,7 +30,7 @@ const corsOptions = {
         return cb(new Error("Origin not allowed by CORS"));
     }
 };
-const io     = new Server(server, { cors: corsOptions });
+const io = new Server(server, { cors: corsOptions });
 
 app.use(cors(corsOptions));
 app.use(express.json());
@@ -91,19 +91,19 @@ async function sendEmail(to, subject, html) {
 }
 
 /* ─── MODELS ─────────────────────────────────────────────────── */
-const User         = require("./models/user");
-const Post         = require("./models/post");
-const Comment      = require("./models/comment");
-const Event        = require("./models/event");
-const ChatRequest  = require("./models/chat_request");
-const Message      = require("./models/message");
+const User = require("./models/user");
+const Post = require("./models/post");
+const Comment = require("./models/comment");
+const Event = require("./models/event");
+const ChatRequest = require("./models/chat_request");
+const Message = require("./models/message");
 const Notification = require("./models/notification");
-const Admin        = require("./models/admin");
+const Admin = require("./models/admin");
 const GroupMessage = require("./models/group_message");
-const Group        = require("./models/group");
-const Report       = require("./models/report");
-const Request      = require("./models/request");
-const CampusHub    = require("./models/campus_hub");
+const Group = require("./models/group");
+const Report = require("./models/report");
+const Request = require("./models/request");
+const CampusHub = require("./models/campus_hub");
 
 /* ─── ONLINE USERS MAP ──────────────────────────────────────── */
 // Declared here so both routes and Socket.IO can access it
@@ -212,7 +212,7 @@ const imageFilter = (req, file, cb) => {
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, "uploads/"),
-    filename:    (req, file, cb) => {
+    filename: (req, file, cb) => {
         const safe = file.originalname.replace(/[^a-zA-Z0-9._-]/g, "_");
         cb(null, Date.now() + "_" + safe);
     }
@@ -345,7 +345,7 @@ app.post("/api/verify-otp", (req, res) => {
     const { email, otp } = req.body;
     const entry = otpStore[email];
 
-    if (!entry)                       return res.json({ success: false, message: "No OTP found. Request a new one." });
+    if (!entry) return res.json({ success: false, message: "No OTP found. Request a new one." });
     if (Date.now() > entry.expires) { delete otpStore[email]; return res.json({ success: false, message: "OTP expired. Request a new one." }); }
     if (String(entry.code) !== String(otp)) return res.json({ success: false, message: "Invalid OTP." });
 
@@ -359,7 +359,7 @@ app.post("/api/reset-password", async (req, res) => {
         const { email, otp, newPassword } = req.body;
         const entry = otpStore[email];
 
-        if (!entry)                       return res.status(400).json({ message: "No OTP found. Request a new one." });
+        if (!entry) return res.status(400).json({ message: "No OTP found. Request a new one." });
         if (Date.now() > entry.expires) { delete otpStore[email]; return res.status(400).json({ message: "OTP expired." }); }
         if (String(entry.code) !== String(otp)) return res.status(400).json({ message: "Invalid OTP." });
 
@@ -456,8 +456,8 @@ app.post("/api/register", registerLimiter, upload.single("idcard"), async (req, 
             email,
             password: hashed,
             anonymous_name,
-            id_card_image:       req.file.filename,
-            verified:            false,
+            id_card_image: req.file.filename,
+            verified: false,
             verification_status: "pending"
         });
 
@@ -508,12 +508,12 @@ app.post("/api/login", loginLimiter, async (req, res) => {
         if (user.two_factor_enabled) {
             const otp = Math.floor(100000 + Math.random() * 900000);
             otpStore[user.email] = { code: otp, expires: Date.now() + 5 * 60 * 1000, login_user: user };
-            
+
             await sendEmail(user.email, "UniConnect Login OTP", `
                 <h2>Login Verification</h2>
                 <p>Your one-time password for login is: <strong>${otp}</strong></p>
             `);
-            
+
             return res.json({ message: "2FA_REQUIRED", email: user.email });
         }
 
@@ -521,11 +521,11 @@ app.post("/api/login", loginLimiter, async (req, res) => {
             message: "Login successful",
             token,
             user: {
-                _id:             user._id,
-                name:            user.name,
-                email:           user.email,
-                anonymous_name:  user.anonymous_name,
-                bio:             user.bio,
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                anonymous_name: user.anonymous_name,
+                bio: user.bio,
                 profile_picture: user.profile_picture,
                 two_factor_enabled: user.two_factor_enabled
             }
@@ -615,18 +615,18 @@ app.post("/admin/reject/:id", authAdmin, async (req, res) => {
 // Admin Stats
 app.get("/admin/stats", authAdmin, async (req, res) => {
     try {
-        const totalUsers    = await User.countDocuments();
-        const pendingUsers  = await User.countDocuments({ verification_status: "pending" });
-        const totalPosts    = await Post.countDocuments();
+        const totalUsers = await User.countDocuments();
+        const pendingUsers = await User.countDocuments({ verification_status: "pending" });
+        const totalPosts = await Post.countDocuments();
         const pendingReports = await Report.countDocuments({ status: "pending" });
-        const flaggedPosts   = await Post.countDocuments({ status: "flagged" }).catch(() => 0);
+        const flaggedPosts = await Post.countDocuments({ status: "flagged" }).catch(() => 0);
 
         res.json({
-            totalUsers     : totalUsers || 0,
-            pendingUsers   : pendingUsers || 0,
-            totalPosts     : totalPosts || 0,
-            pendingReports : pendingReports || 0,
-            flaggedPosts   : flaggedPosts || 0
+            totalUsers: totalUsers || 0,
+            pendingUsers: pendingUsers || 0,
+            totalPosts: totalPosts || 0,
+            pendingReports: pendingReports || 0,
+            flaggedPosts: flaggedPosts || 0
         });
     } catch (err) {
         res.status(500).json({ message: "Error fetching stats" });
@@ -638,7 +638,7 @@ app.get("/admin/reports", authAdmin, async (req, res) => {
     try {
         const reports = await Report.find().sort({ created_at: -1 });
         console.log(`[Admin] Fetching reports... found ${reports.length}`);
-        
+
         const detailedReports = await Promise.all(reports.map(async (r) => {
             try {
                 const post = await Post.findById(r.post_id).catch(() => null);
@@ -666,7 +666,7 @@ app.post("/admin/reports/action/:id", authAdmin, async (req, res) => {
     try {
         const { action, post_id } = req.body;
         const reportId = req.params.id;
-        
+
         console.log(`[Admin Action] Report: ${reportId}, Action: ${action}, Target: ${post_id}`);
 
         let targetPostId = post_id;
@@ -705,13 +705,15 @@ async function getAnalytics(req, res) {
         // Daily Posts (last 7 days)
         const lastWeek = new Date();
         lastWeek.setDate(lastWeek.getDate() - 7);
-        
+
         const dailyPosts = await Post.aggregate([
             { $match: { created_at: { $gte: lastWeek } } },
-            { $group: {
-                _id: { $dateToString: { format: "%Y-%m-%d", date: "$created_at" } },
-                count: { $sum: 1 }
-            }},
+            {
+                $group: {
+                    _id: { $dateToString: { format: "%Y-%m-%d", date: "$created_at" } },
+                    count: { $sum: 1 }
+                }
+            },
             { $sort: { "_id": 1 } }
         ]);
 
@@ -734,7 +736,7 @@ app.get("/admin/users", authAdmin, async (req, res) => {
 app.delete("/admin/users/:id", authAdmin, async (req, res) => {
     try {
         const userId = req.params.id;
-        
+
         // 1. Delete user record
         const user = await User.findByIdAndDelete(userId);
         if (!user) return res.status(404).json({ message: "User not found" });
@@ -761,7 +763,7 @@ app.get("/api/profile/:id", authUser, async (req, res) => {
     try {
         const isAdmin = req.user.isAdmin;
         let query = User.findById(req.params.id);
-        
+
         if (isAdmin) {
             // Admins can see everything except password
             query = query.select("-password");
@@ -881,7 +883,7 @@ app.post("/api/reports", authUser, async (req, res) => {
 
         const report = await Report.create({ reporter_id, post_id, reason, details: details || "Manual report" });
         console.log(`✅ Report Saved: id=${report._id}`);
-        
+
         // Auto-flag post if it gets reported
         await Post.findByIdAndUpdate(post_id, { status: "flagged" });
 
@@ -912,19 +914,19 @@ app.post("/posts/create", authUser, upload.single("image"), async (req, res) => 
         const mod = moderateContent(content);
 
         const post = await Post.create({
-            user_id:        userId,
+            user_id: userId,
             anonymous_name: user.anonymous_name,
-            profile_picture:user.profile_picture,
-            content:        escapeHtml(content),
-            image:          req.file ? req.file.filename : null,
+            profile_picture: user.profile_picture,
+            content: escapeHtml(content),
+            image: req.file ? req.file.filename : null,
             tags,
             poll: req.body.poll ? JSON.parse(req.body.poll) : null,
             status: mod.clean ? "approved" : "flagged"
         });
 
         if (!mod.clean) {
-            return res.json({ 
-                message: "Post published, but flagged for review by AI moderation system.", 
+            return res.json({
+                message: "Post published, but flagged for review by AI moderation system.",
                 post,
                 flagged: true
             });
@@ -954,9 +956,9 @@ app.post("/posts/create", authUser, upload.single("image"), async (req, res) => 
 // Get all posts — paginated
 app.get("/posts/all", async (req, res) => {
     try {
-        const page  = Math.max(1, parseInt(req.query.page)  || 1);
+        const page = Math.max(1, parseInt(req.query.page) || 1);
         const limit = Math.min(20, parseInt(req.query.limit) || 10);
-        const skip  = (page - 1) * limit;
+        const skip = (page - 1) * limit;
 
         const total = await Post.countDocuments({ status: { $ne: "hidden" } });
         const posts = await Post.find({ status: { $ne: "hidden" } })
@@ -968,7 +970,7 @@ app.get("/posts/all", async (req, res) => {
             posts,
             page,
             totalPages: Math.ceil(total / limit),
-            hasMore:    page < Math.ceil(total / limit)
+            hasMore: page < Math.ceil(total / limit)
         });
     } catch (err) {
         res.status(500).json({ message: "Server error" });
@@ -1020,11 +1022,11 @@ app.get("/posts/user/:userId", authUser, async (req, res) => {
     try {
         const isAdmin = req.user.isAdmin;
         let query = { user_id: req.params.userId };
-        
+
         if (!isAdmin) {
             query.status = { $ne: "hidden" };
         }
-        
+
         const posts = await Post.find(query).sort({ created_at: -1 });
         res.json(posts);
     } catch (err) {
@@ -1056,15 +1058,15 @@ app.get("/api/stats/user/:userId", authUser, async (req, res) => {
 // Like / Unlike toggle
 app.post("/posts/like/:id", authUser, async (req, res) => {
     try {
-        const post   = await Post.findById(req.params.id);
-        if (!post)   return res.status(404).json({ message: "Post not found" });
+        const post = await Post.findById(req.params.id);
+        if (!post) return res.status(404).json({ message: "Post not found" });
 
-        const userId       = req.user.id;
+        const userId = req.user.id;
         const alreadyLiked = post.liked_by.includes(userId);
 
         if (alreadyLiked) {
             post.liked_by = post.liked_by.filter(id => id !== userId);
-            post.likes    = Math.max(0, post.likes - 1);
+            post.likes = Math.max(0, post.likes - 1);
         } else {
             post.liked_by.push(userId);
             post.likes++;
@@ -1092,12 +1094,12 @@ app.put("/posts/edit/:id", authUser, async (req, res) => {
     try {
         const { content } = req.body;
         const post = await Post.findById(req.params.id);
-        if (!post)                         return res.status(404).json({ message: "Post not found" });
-        if (post.user_id !== req.user.id)  return res.status(403).json({ message: "Not your post" });
+        if (!post) return res.status(404).json({ message: "Post not found" });
+        if (post.user_id !== req.user.id) return res.status(403).json({ message: "Not your post" });
 
-        post.content   = escapeHtml(content);
-        post.tags      = extractTags(content);
-        post.edited    = true;
+        post.content = escapeHtml(content);
+        post.tags = extractTags(content);
+        post.edited = true;
         post.edited_at = new Date();
         await post.save();
 
@@ -1111,7 +1113,7 @@ app.put("/posts/edit/:id", authUser, async (req, res) => {
 app.delete("/posts/delete/:id", authUser, async (req, res) => {
     try {
         const post = await Post.findById(req.params.id);
-        if (!post)                        return res.status(404).json({ message: "Post not found" });
+        if (!post) return res.status(404).json({ message: "Post not found" });
         if (post.user_id !== req.user.id) return res.status(403).json({ message: "Not your post" });
 
         await Post.findByIdAndDelete(req.params.id);
@@ -1133,13 +1135,13 @@ app.post("/comments/add", authUser, async (req, res) => {
         if (!content || !content.trim())
             return res.status(400).json({ message: "Comment cannot be empty" });
 
-        const user    = await User.findById(userId);
+        const user = await User.findById(userId);
         const comment = await Comment.create({
             post_id,
-            user_id:        userId,
+            user_id: userId,
             anonymous_name: user ? user.anonymous_name : "Unknown",
-            profile_picture:user ? user.profile_picture : null,
-            content:        escapeHtml(content)
+            profile_picture: user ? user.profile_picture : null,
+            content: escapeHtml(content)
         });
 
         // Notify post owner
@@ -1303,7 +1305,7 @@ app.post("/chat/accept/:id", authUser, async (req, res) => {
         const senderSocket = onlineUsers[String(request.from_user)];
         if (senderSocket) {
             io.to(senderSocket).emit("chat_request_accepted", {
-                by_user_id:   req.user.id,
+                by_user_id: req.user.id,
                 by_user_name: accepterName
             });
         }
@@ -1365,7 +1367,7 @@ app.post("/api/requests/action/:id", authUser, async (req, res) => {
         const { action } = req.body; // accept / decline
         const status = action === 'accept' ? 'accepted' : 'declined';
         const request = await Request.findByIdAndUpdate(req.params.id, { status }, { new: true });
-        
+
         if (request) {
             await createNotification(
                 request.from_user,
@@ -1384,7 +1386,7 @@ app.post("/api/requests/action/:id", authUser, async (req, res) => {
                 });
             }
         }
-        
+
         res.json({ message: `Request ${status}`, request });
     } catch (err) {
         res.status(500).json({ message: "Server error" });
@@ -1521,12 +1523,12 @@ app.get("/chat/conversations", authUser, async (req, res) => {
                 }
 
                 conversations.push({
-                    userId:         otherId,
+                    userId: otherId,
                     anonymous_name: otherUser.anonymous_name,
-                    profile_picture:otherUser.profile_picture || null,
-                    lastMessage:    msg.message,
-                    lastTime:       msg.created_at,
-                    unreadCount:    unreadCount,
+                    profile_picture: otherUser.profile_picture || null,
+                    lastMessage: msg.message,
+                    lastTime: msg.created_at,
+                    unreadCount: unreadCount,
                     unreadReactionsCount: unreadReactionsCount,
                     lastReactionEmoji: lastReactionEmoji
                 });
@@ -1615,7 +1617,7 @@ app.post("/chat/react/:id", authUser, async (req, res) => {
             const reactingUser = await User.findById(userId).select("anonymous_name");
             const senderName = reactingUser ? reactingUser.anonymous_name : "Someone";
             const targetUser = String(msg.from_user) === String(userId) ? msg.to_user : msg.from_user;
-            
+
             await createNotification(
                 targetUser,
                 "reaction",
@@ -1677,7 +1679,7 @@ app.post("/group/react/:id", authUser, async (req, res) => {
         if (isAdded && String(msg.user_id) !== String(userId)) {
             const reactingUser = await User.findById(userId).select("anonymous_name");
             const senderName = reactingUser ? reactingUser.anonymous_name : "Someone";
-            
+
             await createNotification(
                 msg.user_id,
                 "reaction",
@@ -1710,14 +1712,14 @@ io.on("connection", (socket) => {
         try {
             const msg = await Message.create({
                 from_user: data.from_user,
-                to_user:   data.to_user,
-                sender:    data.sender,
-                message:   data.message,
-                image:     data.image || null,
-                fileUrl:   data.fileUrl || null,
-                fileType:  data.fileType || null,
-                fileName:  data.fileName || null,
-                fileSize:  data.fileSize || null
+                to_user: data.to_user,
+                sender: data.sender,
+                message: data.message,
+                image: data.image || null,
+                fileUrl: data.fileUrl || null,
+                fileType: data.fileType || null,
+                fileName: data.fileName || null,
+                fileSize: data.fileSize || null
             });
 
             const receiverSocket = onlineUsers[data.to_user];
@@ -1725,8 +1727,8 @@ io.on("connection", (socket) => {
                 console.log(`📤 Delivering message: ${data.from_user} → ${data.to_user}`);
                 io.to(receiverSocket).emit("receive_message", {
                     ...data,
-                    _id:        msg._id,
-                    seen:       false,
+                    _id: msg._id,
+                    seen: false,
                     created_at: msg.created_at
                 });
             } else {
@@ -1744,8 +1746,8 @@ io.on("connection", (socket) => {
 
             // Confirm to sender with DB _id (for seen tracking)
             socket.emit("message_sent", {
-                tempId:     data.tempId,
-                _id:        msg._id,
+                tempId: data.tempId,
+                _id: msg._id,
                 created_at: msg.created_at
             });
 
@@ -1762,7 +1764,7 @@ io.on("connection", (socket) => {
             if (!msg || msg.from_user !== userId) return;
 
             msg.message = newContent;
-            msg.edited  = true;
+            msg.edited = true;
             msg.edited_at = new Date();
             await msg.save();
 
@@ -1780,7 +1782,7 @@ io.on("connection", (socket) => {
             if (!msg || msg.from_user !== userId) return;
 
             const from = msg.from_user;
-            const to   = msg.to_user;
+            const to = msg.to_user;
             await Message.findByIdAndDelete(messageId);
 
             // Broadcast to both
@@ -1812,7 +1814,7 @@ io.on("connection", (socket) => {
             if (senderSocket) {
                 io.to(senderSocket).emit("messages_seen", {
                     from: data.from,
-                    to:   data.to
+                    to: data.to
                 });
             }
         } catch (err) {
@@ -1836,24 +1838,24 @@ io.on("connection", (socket) => {
         try {
             const userObj = await User.findById(data.userId).select("profile_picture");
             const saved = await GroupMessage.create({
-                group:   data.group,
+                group: data.group,
                 user_id: data.userId,
-                user:    data.user,
+                user: data.user,
                 profile_picture: userObj ? userObj.profile_picture : null,
                 message: data.message,
-                file:    data.file || null,
-                fileType:data.fileType || null
+                file: data.file || null,
+                fileType: data.fileType || null
             });
             // Broadcast to ALL members of the room (including sender)
             io.to(data.group).emit("group_message", {
-                _id:        saved._id,
-                group:      saved.group,
-                userId:     saved.user_id,
-                user:       saved.user,
+                _id: saved._id,
+                group: saved.group,
+                userId: saved.user_id,
+                user: saved.user,
                 profile_picture: saved.profile_picture,
-                message:    saved.message,
-                file:       saved.file,
-                fileType:   saved.fileType,
+                message: saved.message,
+                file: saved.file,
+                fileType: saved.fileType,
                 created_at: saved.created_at
             });
         } catch (err) {
@@ -1960,15 +1962,15 @@ app.post("/api/events/create", authAdmin, eventUpload.fields([
         }
 
         const event = await Event.create(data);
-        
+
         // Notify all users in real-time via Socket.io
-        io.emit("new_event", { 
+        io.emit("new_event", {
             id: event._id,
-            title: event.title, 
+            title: event.title,
             category: event.category,
             priority: event.priority
         });
-        
+
         // Create persistent notifications for all users
         const users = await User.find({}, '_id');
         const notifs = users.map(u => ({
@@ -2014,10 +2016,10 @@ app.post("/api/events/:id/:action", authUser, async (req, res) => {
         else collection.splice(index, 1);
 
         await event.save();
-        res.json({ 
-            message: `${action} updated`, 
+        res.json({
+            message: `${action} updated`,
             count: collection.length,
-            active: index === -1 
+            active: index === -1
         });
     } catch (err) {
         res.status(500).json({ message: "Action failed" });
@@ -2071,18 +2073,18 @@ app.get("/api/campus-hub", authUser, async (req, res) => {
 app.put("/api/campus-hub", authAdmin, async (req, res) => {
     try {
         const { trends, lost, study } = req.body;
-        
+
         let hub = await CampusHub.findOne();
         if (!hub) {
             hub = new CampusHub();
         }
-        
+
         if (trends !== undefined) hub.trends = trends;
         if (lost !== undefined) hub.lost = lost;
         if (study !== undefined) hub.study = study;
-        
+
         await hub.save();
-        
+
         // Broadcast real-time update to all connected sockets
         io.emit("campus_hub_update", hub);
         console.log("📢 Broadcasted Campus Hub real-time update");

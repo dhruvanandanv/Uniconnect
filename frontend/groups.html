@@ -197,6 +197,28 @@
             color: #fff;
             border-top-right-radius: 0;
         }
+
+        .chat-date-separator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0 12px 0;
+            width: 100%;
+        }
+        .chat-date-separator span {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
     </style>
     <script src="uc-icons.js"></script>
 </head>
@@ -268,6 +290,7 @@ const socket = io(API);
 
 let allGroups = [];
 let currentHub = null;
+let lastRenderedGroupDateStr = "";
 
 async function init() {
     if (!token) return window.location.href = 'index.html';
@@ -320,6 +343,7 @@ async function loadMessages() {
     const history = await fetchHistory(currentHub.id);
     const container = document.getElementById("hubChatHistory");
     container.innerHTML = "";
+    lastRenderedGroupDateStr = "";
     history.forEach(m => addMsgToHistory(m, container));
     container.scrollTop = container.scrollHeight;
 }
@@ -541,7 +565,33 @@ function copyMsgText(msgId) {
     closeAllPopups();
 }
 
+function formatChatDate(dateStr) {
+    const d = new Date(dateStr);
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+    
+    if (d.toDateString() === today.toDateString()) {
+        return "Today";
+    } else if (d.toDateString() === yesterday.toDateString()) {
+        return "Yesterday";
+    } else {
+        return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+}
+
 function addMsgToHistory(m, container) {
+    // Date separator logic
+    const msgDate = new Date(m.created_at || Date.now());
+    const dateStr = msgDate.toDateString();
+    if (dateStr !== lastRenderedGroupDateStr) {
+        lastRenderedGroupDateStr = dateStr;
+        const separator = document.createElement("div");
+        separator.className = "chat-date-separator";
+        separator.innerHTML = `<span>${formatChatDate(m.created_at || Date.now())}</span>`;
+        container.appendChild(separator);
+    }
+
     const isMine = m.userId === user._id || m.user_id === user._id;
     const row = document.createElement("div");
     row.className = `msg-row ${isMine ? 'sent' : 'received'}`;

@@ -261,8 +261,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Top Avatar Circle */
@@ -557,6 +564,7 @@
             .info-side {
                 display: none;
             }
+
             .form-side {
                 flex: 1;
                 background: radial-gradient(circle at 50% 50%, rgba(var(--primary-rgb), 0.08) 0%, transparent 60%);
@@ -567,6 +575,10 @@
             .login-card {
                 padding: 30px 20px;
             }
+        }
+
+        body>.uc-page-brand {
+            display: none !important;
         }
     </style>
     <script src="uc-icons.js"></script>
@@ -581,7 +593,7 @@
     </div>
 
     <div class="login-container">
-        
+
         <!-- Left Side: Info & Metrics -->
         <div class="info-side">
             <!-- Brand Header -->
@@ -589,14 +601,14 @@
                 <img src="logo.png" alt="UniConnect">
                 <span>UniConnect</span>
             </div>
-            
+
             <!-- Hero Content -->
             <div class="hero-content">
                 <div class="tagline">CONNECT FREELY. SPEAK ANONYMOUSLY.</div>
                 <h1 class="hero-title">UniConnect</h1>
                 <p class="hero-subtitle">The private social network for your campus.</p>
             </div>
-            
+
             <!-- Features Grid -->
             <div class="features-list">
                 <div class="feature-item">
@@ -608,7 +620,7 @@
                         <p>Your identity stays protected.</p>
                     </div>
                 </div>
-                
+
                 <div class="feature-item">
                     <div class="feature-icon-box">
                         <script>document.write(UC_ICONS.users(24, 'var(--primary)'))</script>
@@ -618,7 +630,7 @@
                         <p>Only real students from your university.</p>
                     </div>
                 </div>
-                
+
                 <div class="feature-item">
                     <div class="feature-icon-box">
                         <script>document.write(UC_ICONS.chat(24, 'var(--primary)'))</script>
@@ -628,7 +640,7 @@
                         <p>Share, discuss and connect freely.</p>
                     </div>
                 </div>
-                
+
                 <div class="feature-item">
                     <div class="feature-icon-box">
                         <script>document.write(UC_ICONS.lock(24, 'var(--primary)'))</script>
@@ -639,39 +651,10 @@
                     </div>
                 </div>
             </div>
-            
-            <!-- Stats Footer -->
-            <div class="stats-bar">
-                <div class="stat-box">
-                    <div class="stat-icon">
-                        <script>document.write(UC_ICONS.users(20))</script>
-                    </div>
-                    <div class="stat-text">
-                        <span class="stat-num">15K+</span>
-                        <span class="stat-lbl">Students</span>
-                    </div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-icon">
-                        <script>document.write(UC_ICONS.chat(20))</script>
-                    </div>
-                    <div class="stat-text">
-                        <span class="stat-num">100K+</span>
-                        <span class="stat-lbl">Posts</span>
-                    </div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-icon">
-                        <script>document.write(UC_ICONS.shield(20))</script>
-                    </div>
-                    <div class="stat-text">
-                        <span class="stat-num">100%</span>
-                        <span class="stat-lbl">Anonymous</span>
-                    </div>
-                </div>
-            </div>
+
+
         </div>
-        
+
         <!-- Right Side: Login Form -->
         <div class="form-side">
             <div class="login-card">
@@ -681,17 +664,17 @@
                         <script>document.write(UC_ICONS.user(36, 'var(--primary)'))</script>
                     </div>
                 </div>
-                
+
                 <h2 class="welcome-title">Welcome to <span class="highlight">UniConnect</span></h2>
                 <p class="brand-subtitle">Anonymous College Social Platform</p>
-        
+
                 <div class="tab-switch">
                     <button class="tab-btn active" id="studentTab" onclick="setMode(false)">Student</button>
                     <button class="tab-btn" id="adminTab" onclick="setMode(true)">Admin</button>
                 </div>
-        
+
                 <div class="error-box" id="errBox"></div>
-        
+
                 <div class="form-body">
                     <div class="form-group">
                         <label id="identityLabel">Email Address</label>
@@ -699,23 +682,24 @@
                             <span class="input-icon">
                                 <script>document.write(UC_ICONS.mail(18, 'var(--text-muted)'))</script>
                             </span>
-                            <input type="email" id="email" class="input-control" placeholder="you@university.edu">
+                            <input type="email" id="email" class="input-control" placeholder="you@gmail.com">
                         </div>
                     </div>
-        
+
                     <div class="form-group">
                         <label>Password</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
                                 <script>document.write(UC_ICONS.lock(18, 'var(--text-muted)'))</script>
                             </span>
-                            <input type="password" id="password" class="input-control" placeholder="Enter your password">
+                            <input type="password" id="password" class="input-control"
+                                placeholder="Enter your password">
                             <span class="input-action-icon" id="passwordToggle" onclick="togglePasswordVisibility()">
                                 <script>document.write(UC_ICONS.eye(18, 'var(--text-muted)'))</script>
                             </span>
                         </div>
                     </div>
-                    
+
                     <!-- Remember Me / Forgot Pass row -->
                     <div class="remember-row">
                         <label class="remember-me">
@@ -724,36 +708,106 @@
                         </label>
                         <a href="#" class="forgot-link" onclick="openForgotModal()">Forgot Password?</a>
                     </div>
-        
+
                     <button class="submit-btn" id="loginBtn" onclick="login()">
                         <span>Login</span>
                         <script>document.write(UC_ICONS.back(16))</script>
                     </button>
-        
+
                     <div class="footer-links">
                         New student? <a href="register.html">Create an account</a>
                     </div>
                 </div>
             </div>
         </div>
-        
+
     </div>
 
     <!-- Recovery Modal -->
     <div id="forgotModal" class="modal-overlay">
         <div class="login-card" style="max-width: 400px; text-align: center;">
-            <h3 style="color: #fff; margin-bottom: 12px;">Reset Identity</h3>
-            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 24px;">Enter your registered email to receive a recovery link.</p>
-            <div class="form-group">
-                <div class="input-wrapper">
-                    <span class="input-icon">
-                        <script>document.write(UC_ICONS.mail(18, 'var(--text-muted)'))</script>
-                    </span>
-                    <input type="email" id="f-email" class="input-control" placeholder="university-id@edu.com">
+            <h3 style="color: #fff; margin-bottom: 12px;">Reset Password</h3>
+
+            <!-- Step 1: Request OTP -->
+            <div id="forgotStep1">
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 24px;">Enter your registered email to
+                    receive an OTP verification code.</p>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <script>document.write(UC_ICONS.mail(18, 'var(--text-muted)'))</script>
+                        </span>
+                        <input type="email" id="f-email" class="input-control" placeholder="university-id@edu.com">
+                    </div>
                 </div>
+                <button class="submit-btn" id="f-sendOtpBtn" onclick="sendForgotOTP()" style="margin-bottom: 12px;">Send
+                    OTP</button>
+                <button class="btn btn-ghost"
+                    style="width: 100%; color: var(--text-gray); border: none; background: none; cursor: pointer; font-weight: 700; font-family: inherit; font-size: 14.5px;"
+                    onclick="closeForgotModal()">Cancel</button>
             </div>
-            <button class="submit-btn" onclick="showToast('Recovery link transmitted', 'success'); closeForgotModal();" style="margin-bottom: 12px;">Send Link</button>
-            <button class="btn btn-ghost" style="width: 100%; color: var(--text-gray); border: none; background: none; cursor: pointer; font-weight: 700; font-family: inherit; font-size: 14.5px;" onclick="closeForgotModal()">Cancel</button>
+
+            <!-- Step 2: Verify OTP and Reset Password -->
+            <div id="forgotStep2" style="display: none;">
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 24px;">Enter the code sent to your
+                    email and set your new password.</p>
+
+                <!-- OTP Code Input -->
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left;">Verification
+                        Code</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <script>document.write(UC_ICONS.shield(18, 'var(--text-muted)'))</script>
+                        </span>
+                        <input type="text" id="f-code" class="input-control" placeholder="6-digit OTP" maxlength="6"
+                            style="text-align: center; letter-spacing: 8px; font-size: 20px; font-weight: 700;">
+                    </div>
+                </div>
+
+                <!-- New Password Input -->
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left;">New
+                        Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <script>document.write(UC_ICONS.lock(18, 'var(--text-muted)'))</script>
+                        </span>
+                        <input type="password" id="f-newPassword" class="input-control"
+                            placeholder="At least 6 characters">
+                        <span class="input-action-icon" id="f-newPwdToggle"
+                            onclick="toggleForgotPwdVisibility('f-newPassword', 'f-newPwdToggle')">
+                            <script>document.write(UC_ICONS.eye(18, 'var(--text-muted)'))</script>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Confirm New Password Input -->
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; text-align: left;">Confirm
+                        Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <script>document.write(UC_ICONS.lock(18, 'var(--text-muted)'))</script>
+                        </span>
+                        <input type="password" id="f-confirmPassword" class="input-control"
+                            placeholder="Repeat new password">
+                        <span class="input-action-icon" id="f-confirmPwdToggle"
+                            onclick="toggleForgotPwdVisibility('f-confirmPassword', 'f-confirmPwdToggle')">
+                            <script>document.write(UC_ICONS.eye(18, 'var(--text-muted)'))</script>
+                        </span>
+                    </div>
+                </div>
+
+                <button class="submit-btn" id="f-resetBtn" onclick="resetPasswordSubmit()"
+                    style="margin-bottom: 12px;">Update Password</button>
+                <button class="btn btn-ghost"
+                    style="width: 100%; color: var(--text-gray); border: none; background: none; cursor: pointer; font-weight: 700; font-family: inherit; font-size: 14.5px;"
+                    onclick="backToStep1()">Back</button>
+            </div>
         </div>
     </div>
 
@@ -827,7 +881,116 @@
         }
 
         function openForgotModal() { document.getElementById("forgotModal").classList.add("open"); }
-        function closeForgotModal() { document.getElementById("forgotModal").classList.remove("open"); }
+
+        function closeForgotModal() {
+            document.getElementById("forgotModal").classList.remove("open");
+            // Reset modal steps and inputs
+            document.getElementById("forgotStep1").style.display = "block";
+            document.getElementById("forgotStep2").style.display = "none";
+            document.getElementById("f-email").value = "";
+            document.getElementById("f-code").value = "";
+            document.getElementById("f-newPassword").value = "";
+            document.getElementById("f-confirmPassword").value = "";
+            document.getElementById("f-newPassword").type = "password";
+            document.getElementById("f-confirmPassword").type = "password";
+            document.getElementById("f-newPwdToggle").innerHTML = UC_ICONS.eye(18, 'var(--text-muted)');
+            document.getElementById("f-confirmPwdToggle").innerHTML = UC_ICONS.eye(18, 'var(--text-muted)');
+        }
+
+        async function sendForgotOTP() {
+            const email = document.getElementById("f-email").value.trim();
+            if (!email) {
+                showToast("Email address is required", "warning");
+                return;
+            }
+            const btn = document.getElementById("f-sendOtpBtn");
+            btn.disabled = true;
+            btn.textContent = "Sending OTP...";
+
+            try {
+                const res = await fetch(`${API}/api/send-otp`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, checkExists: true })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast("Verification OTP sent to your email", "success");
+                    document.getElementById("forgotStep1").style.display = "none";
+                    document.getElementById("forgotStep2").style.display = "block";
+                } else {
+                    showToast(data.message || "Failed to send OTP", "error");
+                }
+            } catch (err) {
+                showToast("Server unreachable", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Send OTP";
+            }
+        }
+
+        async function resetPasswordSubmit() {
+            const email = document.getElementById("f-email").value.trim();
+            const otp = document.getElementById("f-code").value.trim();
+            const newPassword = document.getElementById("f-newPassword").value;
+            const confirmPassword = document.getElementById("f-confirmPassword").value;
+
+            if (!otp) {
+                showToast("Verification code is required", "warning");
+                return;
+            }
+            if (!newPassword || newPassword.length < 6) {
+                showToast("Password must be at least 6 characters", "warning");
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                showToast("Passwords do not match", "error");
+                return;
+            }
+
+            const btn = document.getElementById("f-resetBtn");
+            btn.disabled = true;
+            btn.textContent = "Updating...";
+
+            try {
+                const res = await fetch(`${API}/api/reset-password`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, otp, newPassword })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast("Password updated successfully! Please login.", "success");
+                    closeForgotModal();
+                } else {
+                    showToast(data.message || "Failed to reset password", "error");
+                }
+            } catch (err) {
+                showToast("Server unreachable", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Update Password";
+            }
+        }
+
+        function backToStep1() {
+            document.getElementById("forgotStep2").style.display = "none";
+            document.getElementById("forgotStep1").style.display = "block";
+        }
+
+        function toggleForgotPwdVisibility(inputId, toggleId) {
+            const pwdInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(toggleId);
+            if (pwdInput.type === "password") {
+                pwdInput.type = "text";
+                toggleIcon.innerHTML = UC_ICONS.eyeOff(18, 'var(--text-muted)');
+            } else {
+                pwdInput.type = "password";
+                toggleIcon.innerHTML = UC_ICONS.eye(18, 'var(--text-muted)');
+            }
+        }
 
         function togglePasswordVisibility() {
             const pwdInput = document.getElementById("password");

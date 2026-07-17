@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,116 +22,628 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--page-bg);
+            background: var(--page-bg) !important;
             font-family: 'Inter', sans-serif;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
-        .register-card {
+        .split-container {
+            display: flex;
             width: 100%;
-            max-width: 480px;
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 40px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            text-align: center;
-            animation: fadeIn 0.6s ease-out;
+            max-width: 1200px;
+            gap: 60px;
+            align-items: stretch;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .info-side {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0;
         }
 
-        .logo-box {
-            width: 80px;
-            height: 80px;
-            background: #fff;
-            border-radius: 50%;
-            margin: 0 auto 24px;
+        .form-side {
+            flex: 0.9;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            border: 4px solid var(--brand-teal);
         }
 
-        .logo-box img { width: 70%; height: auto; }
+        @media (max-width: 968px) {
+            .split-container {
+                flex-direction: column;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .info-side {
+                display: none;
+            }
+
+            .form-side {
+                width: 100%;
+            }
+        }
+
+        /* Info side styling */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .brand-header .logo-box {
+            width: 38px;
+            height: 38px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--brand-teal);
+            margin: 0;
+        }
+
+        .brand-header .logo-box img {
+            width: 70%;
+            height: auto;
+        }
+
+        .brand-header .brand-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .info-title {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 40%, rgba(var(--primary-rgb), 0.9));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: left;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--brand-teal), #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-subtitle {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 480px;
+            text-align: left;
+        }
+
+        /* floating graphic */
+        .graphics-container {
+            position: relative;
+            height: 160px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cap-glow-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(0, 245, 212, 0.05);
+            border: 1px solid rgba(0, 245, 212, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 245, 212, 0.1), inset 0 0 15px rgba(0, 245, 212, 0.05);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .grad-cap-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .floating-bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: pulse-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        .floating-network-line {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* Features list styling */
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        @media (max-width: 580px) {
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(0, 245, 212, 0.06);
+            border: 1.5px solid rgba(0, 245, 212, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-teal);
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+            margin-top: 0;
+        }
+
+        .feature-content p {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            gap: 32px;
+            padding: 20px 24px;
+            background: rgba(13, 17, 30, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .stat-icon-wrapper {
+            color: var(--brand-teal);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Testimonial styling */
+        .testimonial-box {
+            background: rgba(13, 17, 30, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            position: relative;
+        }
+
+        .testimonial-quote {
+            position: relative;
+            text-align: left;
+        }
+
+        .quote-svg {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+        }
+
+        .testimonial-quote p {
+            font-size: 13.5px;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            margin-top: 0;
+        }
+
+        .testimonial-author {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-teal);
+            text-align: right;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+        }
+
+        .testimonial-dots .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dots .dot.active {
+            background: var(--brand-teal);
+            width: 18px;
+            border-radius: 3px;
+        }
+
+        /* Register Card side styling */
+        .register-card {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-md), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            animation: fadeIn 0.6s ease-out;
+            backdrop-filter: var(--blur);
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(0, 245, 212, 0.05);
+            border: 2px solid var(--brand-teal);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.15);
+            color: var(--brand-teal);
+        }
 
         .brand-name {
-            font-size: 32px;
+            font-size: 26px;
             font-weight: 800;
-            color: var(--brand-teal);
-            margin-bottom: 8px;
+            color: #fff;
+            margin-bottom: 6px;
             font-family: 'Outfit', sans-serif;
+            margin-top: 0;
         }
 
         .brand-subtitle {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-gray);
-            margin-bottom: 32px;
+            margin-bottom: 24px;
+            margin-top: 0;
+        }
+
+        /* Steps System */
+        .steps-container {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 99px;
+            padding: 8px 16px;
+            margin-bottom: 30px;
+            gap: 12px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+        }
+
+        .step.active {
+            color: #fff;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.4);
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .step.active .step-num {
+            background: var(--brand-teal);
+            border-color: var(--brand-teal);
+            color: #070913;
+        }
+
+        .step-divider {
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
         }
 
         .form-group {
             text-align: left;
             margin-bottom: 20px;
+            width: 100%;
         }
 
         .form-group label {
             display: block;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: #fff;
             margin-bottom: 8px;
         }
 
+        /* Input Icon Wrapper */
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 16px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .input-wrapper input {
+            padding-left: 48px;
+        }
+
+        .input-wrapper .password-toggle {
+            position: absolute;
+            right: 16px;
+            color: var(--text-gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .input-wrapper .password-toggle:hover {
+            color: var(--brand-teal);
+        }
+
+        /* Side by side Form row */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 580px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
         .input-control {
             width: 100%;
             background: var(--input-bg);
-            border: 1px solid #2d3748;
-            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
             padding: 14px 16px;
             color: #fff;
-            font-size: 15px;
-            transition: 0.3s;
+            font-size: 14.5px;
+            transition: var(--transition);
         }
 
         .input-control:focus {
             outline: none;
             border-color: var(--brand-teal);
-            box-shadow: 0 0 0 2px rgba(26, 188, 156, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.15), var(--glow);
+        }
+
+        /* Inline Verify Button */
+        .verify-inline-btn {
+            position: absolute;
+            right: 8px;
+            top: 7px;
+            bottom: 7px;
+            background: rgba(0, 245, 212, 0.1);
+            border: 1px solid var(--brand-teal);
+            color: var(--brand-teal);
+            border-radius: 8px;
+            font-weight: 750;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 0 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .verify-inline-btn:hover {
+            background: var(--brand-teal);
+            color: #070913;
+            box-shadow: var(--glow);
+        }
+
+        .verify-inline-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Upload Area styling */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--brand-teal);
+            background: rgba(0, 245, 212, 0.04);
+            box-shadow: var(--glow);
+        }
+
+        .upload-icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(0, 245, 212, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 245, 212, 0.18);
+            transition: var(--transition);
+        }
+
+        .upload-area:hover .upload-icon-circle {
+            background: var(--brand-teal);
+            color: #070913;
+        }
+
+        .upload-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 4px 0;
+        }
+
+        .upload-subtitle {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin: 0;
         }
 
         .submit-btn {
             width: 100%;
-            background: var(--grad-primary);
-            color: #0b141a;
+            background: linear-gradient(135deg, #00f5d4 0%, #6366f1 100%);
+            color: #070913;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 16px;
             font-size: 16px;
             font-weight: 800;
             cursor: pointer;
-            transition: 0.3s;
-            margin-top: 12px;
-            box-shadow: 0 10px 15px -3px rgba(26, 188, 156, 0.3);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);
         }
 
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 20px 25px -5px rgba(26, 188, 156, 0.4);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.35), var(--glow-strong);
             filter: brightness(1.1);
         }
 
         .submit-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         .footer-links {
             margin-top: 24px;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-gray);
         }
 
@@ -138,253 +651,419 @@
             color: var(--brand-teal);
             text-decoration: none;
             font-weight: 700;
+            transition: var(--transition);
         }
 
-        .footer-links a:hover { text-decoration: underline; }
-
-        .upload-area {
-            border: 2px dashed #2d3748;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
+        .footer-links a:hover {
+            color: #fff;
+            text-shadow: var(--glow);
         }
-
-        .upload-area:hover { border-color: var(--brand-teal); background: rgba(26, 188, 156, 0.05); }
 
         .otp-box {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 4, 10, 0.85);
             display: none;
             align-items: center;
             justify-content: center;
-            z-index: 1000;
-            backdrop-filter: blur(5px);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
         }
-        .otp-box.active { display: flex; }
 
-        @media (max-width: 480px) {
-            .register-card { padding: 30px 20px; }
+        .otp-box.active {
+            display: flex;
         }
     </style>
     <script src="uc-icons.js"></script>
 </head>
+
 <body>
 
-<div class="register-card">
-    <div class="logo-box">
-        <img src="logo.png" alt="UniConnect">
-    </div>
-    <h1 class="brand-name">UniConnect</h1>
-    <p class="brand-subtitle">Anonymous College Social Platform</p>
+    <div class="split-container">
 
-    <h2 style="color: #fff; font-size: 18px; letter-spacing: 2px; margin-bottom: 32px; font-weight: 800; text-transform: uppercase; border-bottom: 2px solid var(--brand-teal); display: inline-block; padding-bottom: 8px;">Register</h2>
+        <!-- Left Column: Branding and highlights -->
+        <div class="info-side">
+            <div>
+                <div class="brand-header">
+                    <div class="logo-box">
+                        <img src="logo.png" alt="UniConnect">
+                    </div>
+                    <span class="brand-text">UniConnect</span>
+                </div>
 
-    <div class="form-body">
-        <div class="form-group">
-            <label>Email Address</label>
-            <div style="display: flex; gap: 8px;">
-                <input type="email" id="email" class="input-control" placeholder="you@university.edu" style="flex: 1;">
-                <button class="btn" style="background: #1a2c38; color: var(--brand-teal); border: 1px solid var(--brand-teal); padding: 0 15px; border-radius: 10px; font-weight: 700; font-size: 12px;" onclick="sendOTP()" id="verifyBtn">Verify</button>
+                <h1 class="info-title">Join the Community.<br><span class="gradient-text">Stay
+                        Anonymous.</span><br>Connect Freely.</h1>
+                <p class="info-subtitle">The anonymous social platform exclusively for college students.</p>
             </div>
-            <p id="verifiedMsg" style="display:none; color:var(--brand-teal); font-size:11px; font-weight:800; margin-top:8px; text-transform:uppercase;">Email Authenticated</p>
-            <p id="emailError" style="display:none; color: #ff6b6b; font-size:12px; margin-top:8px; font-weight: 600;"></p>
+
+            <div class="graphics-container">
+                <div class="cap-glow-circle"
+                    style="background: #fff; border: 3px solid var(--brand-teal); padding: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img src="logo.png" alt="UniConnect"
+                        style="width: 100%; height: auto; max-height: 100%; object-fit: contain;">
+                </div>
+                <div class="floating-bubble"
+                    style="top: 10%; left: 15%; width: 10px; height: 10px; background: #00f5d4; box-shadow: 0 0 10px #00f5d4;">
+                </div>
+                <div class="floating-bubble"
+                    style="bottom: 20%; right: 10%; width: 14px; height: 14px; background: #6366f1; box-shadow: 0 0 15px #6366f1;">
+                </div>
+                <div class="floating-bubble"
+                    style="top: 40%; right: 20%; width: 8px; height: 8px; background: #00bbf9; box-shadow: 0 0 8px #00bbf9;">
+                </div>
+                <div class="floating-network-line"
+                    style="top: 25%; left: 35%; width: 80px; height: 1px; background: linear-gradient(90deg, rgba(0,245,212,0.4), transparent); transform: rotate(30deg);">
+                </div>
+                <div class="floating-network-line"
+                    style="bottom: 30%; right: 30%; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3)); transform: rotate(-15deg);">
+                </div>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <script>document.write(UC_ICONS.shield(20, 'var(--primary)'))</script>
+                    </div>
+                    <div class="feature-content">
+                        <h3>100% Anonymous</h3>
+                        <p>Your identity stays completely private.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <script>document.write(UC_ICONS.lock(20, 'var(--primary)'))</script>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Secure & Safe</h3>
+                        <p>We protect your data with top-grade security.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <script>document.write(UC_ICONS.users(20, 'var(--primary)'))</script>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Verified Community</h3>
+                        <p>Only real students from verified universities.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <script>document.write(UC_ICONS.chat(20, 'var(--primary)'))</script>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Real Conversations</h3>
+                        <p>Share, discuss and connect with your campus.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="form-group">
-            <label>Legal Name</label>
-            <input type="text" id="name" class="input-control" placeholder="John Doe">
-        </div>
+        <!-- Right Column: Registration Card -->
+        <div class="form-side">
+            <div class="register-card">
+                <div class="card-header-icon">
+                    <script>document.write(UC_ICONS.user(32))</script>
+                </div>
+                <h1 class="brand-name">Create Your Account</h1>
+                <p class="brand-subtitle">Let's get you started!</p>
 
-        <div class="form-group">
-            <label>Anonymous Name</label>
-            <input type="text" id="anon" class="input-control" placeholder="ghost_01">
-            <p id="anonError" style="display:none; color: #ff6b6b; font-size:12px; margin-top:8px; font-weight: 600;"></p>
-        </div>
 
-        <div class="form-group">
-            <label>Password</label>
-            <input type="password" id="password" class="input-control" placeholder="Create your password">
-        </div>
 
-        <div class="form-group">
-            <label>Confirm Password</label>
-            <input type="password" id="confirmPassword" class="input-control" placeholder="Repeat your password">
-        </div>
+                <div class="form-body">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <script>document.write(UC_ICONS.mail(18))</script>
+                            </span>
+                            <input type="email" id="email" class="input-control" placeholder="you@gmail.com"
+                                style="padding-right: 90px;">
+                            <button class="verify-inline-btn" onclick="sendOTP()" id="verifyBtn">Verify</button>
+                        </div>
+                        <p id="verifiedMsg"
+                            style="display:none; color:var(--brand-teal); font-size:11px; font-weight:800; margin-top:8px; text-transform:uppercase;">
+                            Email Authenticated</p>
+                        <p id="emailError"
+                            style="display:none; color: #ff6b6b; font-size:12px; margin-top:8px; font-weight: 600;">
+                        </p>
+                    </div>
 
-        <div class="form-group">
-            <label>University ID Card</label>
-            <div class="upload-area" onclick="document.getElementById('idcard').click()">
-                <script>document.write(UC_ICONS.upload(24, 'var(--brand-teal)'))</script>
-                <p id="fileName" style="font-size: 12px; color: var(--text-gray); margin-top: 8px;">Click to upload document</p>
-                <input type="file" id="idcard" style="display: none;" onchange="handleFile(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Legal Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <script>document.write(UC_ICONS.user(18))</script>
+                                </span>
+                                <input type="text" id="name" class="input-control" placeholder="Dhruva">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Anonymous Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <script>document.write(UC_ICONS.shield(18))</script>
+                                </span>
+                                <input type="text" id="anon" class="input-control" placeholder="codemaster_01">
+                                <span class="info-icon" title="Your visible profile name"
+                                    style="position: absolute; right: 16px; color: var(--text-gray); cursor: help; display: flex; align-items: center;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <line x1="12" y1="16" x2="12" y2="12" />
+                                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <p id="anonError"
+                                style="display:none; color: #ff6b6b; font-size:12px; margin-top:8px; font-weight: 600;">
+                            </p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <script>document.write(UC_ICONS.lock(18))</script>
+                            </span>
+                            <input type="password" id="password" class="input-control" placeholder="Create a password">
+                            <span class="password-toggle" onclick="togglePassword('password', this)">
+                                <script>document.write(UC_ICONS.eye(18))</script>
+                            </span>
+                            <p id="passwordError"
+                                style="display:none; color: #ff6b6b; font-size:12px; margin-top:8px; font-weight: 600;">
+                            </p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <script>document.write(UC_ICONS.lock(18))</script>
+                            </span>
+                            <input type="password" id="confirmPassword" class="input-control"
+                                placeholder="Repeat your password">
+                            <span class="password-toggle" onclick="togglePassword('confirmPassword', this)">
+                                <script>document.write(UC_ICONS.eye(18))</script>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>University ID Card</label>
+                        <div class="upload-area" onclick="document.getElementById('idcard').click()">
+                            <div class="upload-icon-circle">
+                                <script>document.write(UC_ICONS.upload(22))</script>
+                            </div>
+                            <div class="upload-text-group">
+                                <p id="fileName" class="upload-title">Upload your ID card</p>
+                                <p class="upload-subtitle">JPG, PNG or PDF (Max 5MB)</p>
+                            </div>
+                            <input type="file" id="idcard" style="display: none;" onchange="handleFile(event)">
+                        </div>
+                    </div>
+
+
+
+                    <button class="submit-btn" id="regBtn" onclick="register()">
+                        <span>Create Account</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+
+                    <div class="footer-links">
+                        Already have an account? <a href="index.html">Login here</a>
+                    </div>
+                </div>
             </div>
         </div>
+    </div>
 
-        <button class="submit-btn" id="regBtn" onclick="register()">Create Account</button>
-
-        <div class="footer-links">
-            Already have an account? <a href="index.html">Login here</a>
+    <div class="otp-box" id="otpOverlay">
+        <div class="register-card" style="max-width: 400px;">
+            <h3 style="color: #fff; margin-bottom: 12px; margin-top: 0;">Verify Email</h3>
+            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 24px; margin-top: 0;">Enter the
+                6-digit code sent to your Gmail.</p>
+            <div class="form-group">
+                <input type="text" id="otp" class="input-control" placeholder="XXXXXX"
+                    style="text-align: center; font-size: 24px; letter-spacing: 8px;" maxlength="6">
+            </div>
+            <button class="submit-btn" onclick="verifyOTP()">Confirm Identity</button>
+            <button class="btn btn-ghost"
+                style="width: 100%; margin-top: 12px; color: var(--text-gray); background: none; border: none; cursor: pointer; font-weight: 700;"
+                onclick="document.getElementById('otpOverlay').classList.remove('active')">Cancel</button>
         </div>
     </div>
-</div>
 
-<div class="otp-box" id="otpOverlay">
-    <div class="register-card" style="max-width: 400px;">
-        <h3 style="color: #fff; margin-bottom: 12px;">Verify Email</h3>
-        <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 24px;">Enter the 6-digit code sent to your Gmail.</p>
-        <div class="form-group">
-            <input type="text" id="otp" class="input-control" placeholder="XXXXXX" style="text-align: center; font-size: 24px; letter-spacing: 8px;" maxlength="6">
-        </div>
-        <button class="submit-btn" onclick="verifyOTP()">Confirm Identity</button>
-        <button class="btn btn-ghost" style="width: 100%; margin-top: 12px; color: var(--text-gray); background: none; border: none; cursor: pointer; font-weight: 700;" onclick="document.getElementById('otpOverlay').classList.remove('active')">Cancel</button>
-    </div>
-</div>
+    <script src="toast.js"></script>
+    <script>
+        const API = window.location.origin;
+        let emailVerified = false;
 
-<script src="toast.js"></script>
-<script>
-    const API = window.location.origin;
-    let emailVerified = false;
+        // Toggle password fields visibility
+        function togglePassword(inputId, toggleEl) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                toggleEl.innerHTML = UC_ICONS.eyeOff(18);
+            } else {
+                input.type = "password";
+                toggleEl.innerHTML = UC_ICONS.eye(18);
+            }
+        }
 
-    let emailDebounceTimer;
-    document.getElementById("email").addEventListener("input", () => {
-        clearTimeout(emailDebounceTimer);
-        const email = document.getElementById("email").value.trim();
-        const emailError = document.getElementById("emailError");
-        emailError.style.display = "none";
-        document.getElementById("verifyBtn").disabled = false;
+        let emailDebounceTimer;
+        document.getElementById("email").addEventListener("input", () => {
+            clearTimeout(emailDebounceTimer);
+            const email = document.getElementById("email").value.trim();
+            const emailError = document.getElementById("emailError");
+            emailError.style.display = "none";
+            document.getElementById("verifyBtn").disabled = false;
 
-        if (!email) return;
+            if (!email) return;
 
-        emailDebounceTimer = setTimeout(async () => {
+            emailDebounceTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`${API}/api/check-availability`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email })
+                    });
+                    const data = await res.json();
+                    if (data.registered) {
+                        emailError.textContent = data.message;
+                        emailError.style.display = "block";
+                        document.getElementById("verifyBtn").disabled = true;
+                    }
+                } catch (err) {
+                    console.error("Email check failed", err);
+                }
+            }, 500);
+        });
+
+        let anonDebounceTimer;
+        document.getElementById("anon").addEventListener("input", () => {
+            clearTimeout(anonDebounceTimer);
+            const anon = document.getElementById("anon").value.trim();
+            const anonError = document.getElementById("anonError");
+            anonError.style.display = "none";
+            document.getElementById("regBtn").disabled = false;
+
+            if (!anon) return;
+
+            anonDebounceTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`${API}/api/check-availability`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ anonymous_name: anon })
+                    });
+                    const data = await res.json();
+                    if (data.registered) {
+                        anonError.textContent = data.message;
+                        anonError.style.display = "block";
+                        document.getElementById("regBtn").disabled = true;
+                    }
+                } catch (err) {
+                    console.error("Anon name check failed", err);
+                }
+            }, 500);
+        });
+
+        async function sendOTP() {
+            const email = document.getElementById("email").value.trim();
+            if (!email.endsWith("@gmail.com")) return showToast("Use Gmail for verification", "warning");
+            const btn = document.getElementById("verifyBtn");
+            btn.disabled = true; btn.textContent = "...";
             try {
-                const res = await fetch(`${API}/api/check-availability`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                const res = await fetch(`${API}/api/send-otp`, {
+                    method: "POST", headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ email })
                 });
-                const data = await res.json();
-                if (data.registered) {
-                    emailError.textContent = data.message;
-                    emailError.style.display = "block";
-                    document.getElementById("verifyBtn").disabled = true;
+                if (res.ok) {
+                    document.getElementById("otpOverlay").classList.add("active");
+                    showToast("Code Sent", "success");
+                } else {
+                    const data = await res.json();
+                    showToast(data.message, "error");
                 }
-            } catch (err) {
-                console.error("Email check failed", err);
-            }
-        }, 500);
-    });
+            } catch { showToast("Error", "error"); }
+            finally { btn.disabled = false; btn.textContent = "Verify"; }
+        }
 
-    let anonDebounceTimer;
-    document.getElementById("anon").addEventListener("input", () => {
-        clearTimeout(anonDebounceTimer);
-        const anon = document.getElementById("anon").value.trim();
-        const anonError = document.getElementById("anonError");
-        anonError.style.display = "none";
-        document.getElementById("regBtn").disabled = false;
-
-        if (!anon) return;
-
-        anonDebounceTimer = setTimeout(async () => {
-            try {
-                const res = await fetch(`${API}/api/check-availability`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ anonymous_name: anon })
-                });
-                const data = await res.json();
-                if (data.registered) {
-                    anonError.textContent = data.message;
-                    anonError.style.display = "block";
-                    document.getElementById("regBtn").disabled = true;
-                }
-            } catch (err) {
-                console.error("Anon name check failed", err);
-            }
-        }, 500);
-    });
-
-    async function sendOTP() {
-        const email = document.getElementById("email").value.trim();
-        if (!email.endsWith("@gmail.com")) return showToast("Use Gmail for verification", "warning");
-        const btn = document.getElementById("verifyBtn");
-        btn.disabled = true; btn.textContent = "...";
-        try {
-            const res = await fetch(`${API}/api/send-otp`, {
+        async function verifyOTP() {
+            const otp = document.getElementById("otp").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const res = await fetch(`${API}/api/verify-otp`, {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email })
+                body: JSON.stringify({ email, otp })
             });
             if (res.ok) {
-                document.getElementById("otpOverlay").classList.add("active");
-                showToast("Code Sent", "success");
-            } else {
-                const data = await res.json();
-                showToast(data.message, "error");
-            }
-        } catch { showToast("Error", "error"); }
-        finally { btn.disabled = false; btn.textContent = "Verify"; }
-    }
+                emailVerified = true;
+                document.getElementById("otpOverlay").classList.remove("active");
+                document.getElementById("verifiedMsg").style.display = "block";
+                document.getElementById("verifyBtn").style.display = "none";
+                document.getElementById("email").disabled = true;
 
-    async function verifyOTP() {
-        const otp = document.getElementById("otp").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const res = await fetch(`${API}/api/verify-otp`, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, otp })
-        });
-        if (res.ok) {
-            emailVerified = true;
-            document.getElementById("otpOverlay").classList.remove("active");
-            document.getElementById("verifiedMsg").style.display = "block";
-            document.getElementById("verifyBtn").style.display = "none";
-            document.getElementById("email").disabled = true;
-            showToast("Verified", "success");
-        } else showToast("Invalid OTP", "error");
-    }
 
-    function handleFile(e) {
-        const file = e.target.files[0];
-        if (file) {
-            document.getElementById('fileName').textContent = file.name;
-            document.getElementById('fileName').style.color = 'var(--brand-teal)';
+
+                showToast("Verified", "success");
+            } else showToast("Invalid OTP", "error");
         }
-    }
 
-    async function register() {
-        if (!emailVerified) return showToast("Please verify email", "warning");
-        const name = document.getElementById("name").value.trim();
-        const anon = document.getElementById("anon").value.trim();
-        const password = document.getElementById("password").value;
-        const confirm = document.getElementById("confirmPassword").value;
-        const file = document.getElementById("idcard").files[0];
-        if (!name || !anon || !password || !file) return showToast("All fields required", "warning");
-        if (password !== confirm) return showToast("Passwords mismatch", "error");
-        const btn = document.getElementById("regBtn");
-        btn.disabled = true; btn.textContent = "Creating Account...";
-        const fd = new FormData();
-        fd.append("name", name);
-        fd.append("email", document.getElementById("email").value);
-        fd.append("anonymous_name", anon);
-        fd.append("password", password);
-        fd.append("idcard", file);
-        try {
-            const res = await fetch(`${API}/api/register`, { method: "POST", body: fd });
-            const data = await res.json();
-            if (res.ok) {
-                showToast("Account Created!", "success");
-                setTimeout(() => window.location.href = "index.html", 1500);
-            } else {
-                showToast(data.message, "error");
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileName').style.color = 'var(--brand-teal)';
+            }
+        }
+
+        async function register() {
+            if (!emailVerified) return showToast("Please verify email", "warning");
+
+
+
+            const name = document.getElementById("name").value.trim();
+            const anon = document.getElementById("anon").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirmPassword").value;
+            const file = document.getElementById("idcard").files[0];
+            if (!name || !anon || !password || !file) return showToast("All fields required", "warning");
+            if (password !== confirm) return showToast("Passwords mismatch", "error");
+            const btn = document.getElementById("regBtn");
+            btn.disabled = true; btn.textContent = "Creating Account...";
+            const fd = new FormData();
+            fd.append("name", name);
+            fd.append("email", document.getElementById("email").value);
+            fd.append("anonymous_name", anon);
+            fd.append("password", password);
+            fd.append("idcard", file);
+            try {
+                const res = await fetch(`${API}/api/register`, { method: "POST", body: fd });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast("Account Created!", "success");
+                    setTimeout(() => window.location.href = "index.html", 1500);
+                } else {
+                    showToast(data.message, "error");
+                    btn.disabled = false; btn.textContent = "Create Account";
+                }
+            } catch {
+                showToast("Error", "error");
                 btn.disabled = false; btn.textContent = "Create Account";
             }
-        } catch { 
-            showToast("Error", "error"); 
-            btn.disabled = false; btn.textContent = "Create Account";
         }
-    }
-</script>
+    </script>
 </body>
-</html>
+
+rfrfs</html>

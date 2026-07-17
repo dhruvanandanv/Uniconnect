@@ -321,6 +321,11 @@ async function saveChanges() {
             body: JSON.stringify(body)
         });
         if (res.ok) {
+            const data = await res.json();
+            if (isOwnProfile && data.user) {
+                delete data.user.password;
+                localStorage.setItem("user", JSON.stringify(data.user));
+            }
             showToast("Identity synchronized", "success");
             closeModal();
             loadProfile();
@@ -344,6 +349,11 @@ async function uploadAvatar(e) {
             body: formData
         });
         if (res.ok) {
+            const data = await res.json();
+            if (isOwnProfile && data.user) {
+                delete data.user.password;
+                localStorage.setItem("user", JSON.stringify(data.user));
+            }
             showToast("Avatar updated", "success");
             loadProfile();
         }

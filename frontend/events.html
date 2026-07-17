@@ -146,6 +146,10 @@ const token = localStorage.getItem("token");
 const user = JSON.parse(localStorage.getItem("user"));
 const socket = io(API);
 
+if (!token || !user) {
+    window.location.href = "index.html";
+}
+
 let allEvents = [];
 let timeline = 'upcoming';
 let category = 'All';
@@ -172,12 +176,12 @@ function filterCat(c, el) {
     renderEvents();
 }
 
-function renderEvents() {
+function renderEvents(eventsToRender) {
     const grid = document.getElementById("eventsGrid");
     grid.innerHTML = "";
 
     const now = new Date();
-    let filtered = allEvents;
+    let filtered = eventsToRender || allEvents;
 
     // Timeline Filter
     if (timeline === 'upcoming') {
@@ -216,8 +220,11 @@ function renderEvents() {
                 </div>
             </div>
             <div style="padding:24px;">
-                <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-                    <span style="font-size:11px; color:var(--primary); font-weight:800; text-transform:uppercase;">${e.category}</span>
+                <div style="display:flex; justify-content:space-between; margin-bottom:12px; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:11px; color:var(--primary); font-weight:800; text-transform:uppercase;">${e.category}</span>
+                        ${e.priority !== 'Normal' ? `<span class="badge" style="background:rgba(244,63,94,0.15); color:#fda4af; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:700;">${e.priority}</span>` : ''}
+                    </div>
                     <span style="font-size:11px; color:var(--text-dim)">${d.toLocaleDateString()}</span>
                 </div>
                 <h3 style="margin-bottom:12px;">${e.title}</h3>
@@ -254,10 +261,22 @@ async function openEventDetail(id) {
             <div class="event-detail-body">
                 <div class="event-detail-grid">
                     <div>
-                        <span style="color:var(--primary); font-weight:800; text-transform:uppercase; font-size:12px;">${e.category}</span>
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+                            <span style="color:var(--primary); font-weight:800; text-transform:uppercase; font-size:12px;">${e.category}</span>
+                            ${e.priority !== 'Normal' ? `<span class="badge" style="background:rgba(244,63,94,0.15); color:#fda4af; font-size:10px; padding:2px 8px; border-radius:6px; font-weight:700;">${e.priority}</span>` : ''}
+                        </div>
                         <h1 style="margin:12px 0;">${e.title}</h1>
                         <p style="color:var(--text-light); line-height:1.8; margin-bottom:32px; white-space:pre-wrap;">${e.description}</p>
                         
+                        ${e.pdf ? `
+                            <div style="margin-bottom:32px;">
+                                <h3 style="margin-bottom:12px;">Event Brochure</h3>
+                                <a href="${API}/uploads/${e.pdf}" target="_blank" class="btn btn-secondary" style="display:inline-flex; align-items:center; gap:8px;">
+                                    ${UC_ICONS.inbox(16)} Download PDF Brochure
+                                </a>
+                            </div>
+                        ` : ''}
+
                         ${e.media?.length ? `
                             <h3 style="margin-bottom:16px;">Event Media</h3>
                             <div class="category-scroll" style="gap:16px;">
@@ -271,7 +290,16 @@ async function openEventDetail(id) {
                             <div style="display:flex; flex-direction:column; gap:16px; font-size:14px;">
                                 <div>📅 ${new Date(e.date).toLocaleString()}</div>
                                 <div>📍 ${e.location}</div>
+                                <div>👁️ ${e.views || 0} Views</div>
+                                <div>👥 ${e.registrations?.length || 0} Registered</div>
                                 <hr style="border:none; border-top:1px solid var(--glass-border);">
+                                
+                                ${e.registrationLink ? `
+                                    <a href="${e.registrationLink}" target="_blank" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                        External Register Link
+                                    </a>
+                                ` : ''}
+
                                 <button class="btn ${isRegistered ? 'btn-secondary' : 'btn-primary'}" onclick="register('${e._id}')">
                                     ${isRegistered ? 'Registered' : 'Register Now'}
                                 </button>
@@ -298,6 +326,49 @@ function addToCalendar(title, date, loc) {
     const end = new Date(new Date(date).getTime() + 7200000).toISOString().replace(/-|:|\.\d\d\d/g, "");
     const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=Event+from+UniConnect&location=${encodeURIComponent(loc)}`;
     window.open(url, '_blank');
+}
+
+async function toggleBookmark(id) {
+    try {
+        const res = await fetch(`${API}/api/events/${id}/bookmark`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "authorization": token
+            }
+        });
+        const data = await res.json();
+        if (res.ok) {
+            showToast(data.message, "success");
+            await fetchEvents();
+        } else {
+            showToast(data.message || "Failed to toggle bookmark", "error");
+        }
+    } catch {
+        showToast("Connection error", "error");
+    }
+}
+
+async function register(id) {
+    try {
+        const res = await fetch(`${API}/api/events/${id}/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "authorization": token
+            }
+        });
+        const data = await res.json();
+        if (res.ok) {
+            showToast(data.message, "success");
+            await openEventDetail(id);
+            await fetchEvents();
+        } else {
+            showToast(data.message || "Failed to register", "error");
+        }
+    } catch {
+        showToast("Connection error", "error");
+    }
 }
 
 async function updateSidebarBadges() {
